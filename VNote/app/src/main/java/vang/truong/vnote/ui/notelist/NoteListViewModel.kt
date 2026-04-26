@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import vang.truong.vnote.data.sync.SyncManager
+import vang.truong.vnote.domain.model.SyncStatus
+import vang.truong.vnote.domain.model.Tag
 import vang.truong.vnote.domain.usecase.note.DeleteNoteUseCase
 import vang.truong.vnote.domain.usecase.note.GetNotesUseCase
 import vang.truong.vnote.domain.usecase.note.PurgeExpiredTrashUseCase
@@ -29,21 +32,38 @@ class NoteListViewModel @Inject constructor(
     private val deleteNoteUseCase: DeleteNoteUseCase,
     private val togglePinUseCase: TogglePinUseCase,
     private val purgeExpiredTrashUseCase: PurgeExpiredTrashUseCase,
-    getTagsUseCase: GetTagsUseCase
+    getTagsUseCase: GetTagsUseCase,
+    syncManager: SyncManager
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
     private val _selectedTagId = MutableStateFlow<String?>(null)
 
+    private data class QueryParams(
+        val query: String,
+        val tagId: String?,
+        val tags: List<Tag>,
+        val syncStatus: SyncStatus
+    )
+
     val uiState = combine(
         _searchQuery.debounce(300),
         _selectedTagId,
-        getTagsUseCase()
-    ) { query, tagId, tags ->
-        Triple(query, tagId, tags)
-    }.flatMapLatest { (query, tagId, tags) ->
-        val source = if (query.isNotBlank()) searchNotesUseCase(query) else getNotesUseCase(tagId)
-        source.map { notes -> NoteListUiState(notes = notes, tags = tags, selectedTagId = tagId, searchQuery = query) }
+        getTagsUseCase(),
+        syncManager.syncStatus
+    ) { query, tagId, tags, syncStatus ->
+        QueryParams(query, tagId, tags, syncStatus)
+    }.flatMapLatest { params ->
+        val source = if (params.query.isNotBlank()) searchNotesUseCase(params.query) else getNotesUseCase(params.tagId)
+        source.map { notes ->
+            NoteListUiState(
+                notes = notes,
+                tags = params.tags,
+                selectedTagId = params.tagId,
+                searchQuery = params.query,
+                syncStatus = params.syncStatus
+            )
+        }
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
