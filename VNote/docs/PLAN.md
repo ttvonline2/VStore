@@ -178,21 +178,21 @@ Progress tracking: ✅ Done | 🔄 In Progress | ⬜ Not Started
 - ⬜ P5-02: Real-time search with debounce using Flow
 
 ### Phase 6 — Authentication
-- ⬜ P6-01: Add Google Sign-In via Credential Manager API
-- ⬜ P6-02: `AuthRepository` interface + implementation
-- ⬜ P6-03: `AuthViewModel`
-- ⬜ P6-04: `SettingsScreen` — show account info, sign in / sign out button
-- ⬜ P6-05: Handle sign-in on first launch (optional prompt, not forced)
-- ⬜ P6-06: Unit tests for `AuthViewModel`
+- ✅ P6-01: Add Google Sign-In via Credential Manager API
+- ✅ P6-02: `AuthRepository` interface + implementation
+- ✅ P6-03: `AuthViewModel`
+- ✅ P6-04: `SettingsScreen` — show account info, sign in / sign out button
+- ✅ P6-05: Handle sign-in on first launch (optional prompt, not forced)
+- ✅ P6-06: Unit tests for `AuthViewModel`
 
 ### Phase 7 — Google Drive Sync
-- ⬜ P7-01: Configure Google Drive API in Google Cloud Console + add OAuth credentials
-- ⬜ P7-02: `DriveRepository` — upload JSON snapshot, download JSON snapshot
-- ⬜ P7-03: `SyncManager` — orchestrate sync on app start
-- ⬜ P7-04: Merge strategy: last-write-wins by `modifiedAt` timestamp
-- ⬜ P7-05: Sync status indicator in UI (syncing / synced / offline)
-- ⬜ P7-06: Handle no-internet gracefully (skip sync, show offline indicator)
-- ⬜ P7-07: Unit tests for merge logic
+- ✅ P7-01: Configure Google Drive API in Google Cloud Console + add OAuth credentials
+- ✅ P7-02: `DriveRepository` — upload JSON snapshot, download JSON snapshot
+- ✅ P7-03: `SyncManager` — orchestrate sync on app start
+- ✅ P7-04: Merge strategy: last-write-wins by `modifiedAt` timestamp
+- ✅ P7-05: Sync status indicator in UI (syncing / synced / offline)
+- ✅ P7-06: Handle no-internet gracefully (skip sync, show offline indicator)
+- ✅ P7-07: Unit tests for merge logic
 
 ### Phase 8 — Polish & QA
 - ⬜ P8-01: App icon (adaptive icon, foreground + background layers)

@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import vang.truong.vnote.ui.editor.NoteEditorScreen
 import vang.truong.vnote.ui.notelist.NoteListScreen
+import vang.truong.vnote.ui.settings.SettingsScreen
 import vang.truong.vnote.ui.tags.TagsScreen
 import vang.truong.vnote.ui.trash.TrashScreen
 
@@ -20,7 +21,8 @@ fun NavGraph(navController: NavHostController) {
                 onNoteClick = { noteId -> navController.navigate(Routes.noteEditor(noteId)) },
                 onCreateNote = { navController.navigate(Routes.noteEditor()) },
                 onNavigateToTrash = { navController.navigate(Routes.TRASH) },
-                onNavigateToTags = { navController.navigate(Routes.TAGS) }
+                onNavigateToTags = { navController.navigate(Routes.TAGS) },
+                onNavigateToSettings = { navController.navigate(Routes.SETTINGS) }
             )
         }
 
@@ -41,6 +43,12 @@ fun NavGraph(navController: NavHostController) {
 
         composable(Routes.TAGS) {
             TagsScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.SETTINGS) {
+            SettingsScreen(
                 onNavigateBack = { navController.popBackStack() }
             )
         }

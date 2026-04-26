@@ -19,7 +19,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -49,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import vang.truong.vnote.domain.model.Note
+import vang.truong.vnote.domain.model.SyncStatus
 import vang.truong.vnote.domain.model.Tag
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -61,6 +67,7 @@ fun NoteListScreen(
     onCreateNote: () -> Unit,
     onNavigateToTrash: () -> Unit,
     onNavigateToTags: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     viewModel: NoteListViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -70,11 +77,15 @@ fun NoteListScreen(
             TopAppBar(
                 title = { Text("VNote") },
                 actions = {
+                    SyncStatusIcon(syncStatus = uiState.syncStatus)
                     IconButton(onClick = onNavigateToTags) {
                         Icon(Icons.AutoMirrored.Filled.Label, contentDescription = "Manage Tags")
                     }
                     IconButton(onClick = onNavigateToTrash) {
                         Icon(Icons.Default.Delete, contentDescription = "Trash")
+                    }
+                    IconButton(onClick = onNavigateToSettings) {
+                        Icon(Icons.Default.Settings, contentDescription = "Settings")
                     }
                 }
             )
@@ -268,4 +279,31 @@ private fun TagChipRow(tags: List<Tag>) {
             )
         }
     }
+}
+
+@Composable
+private fun SyncStatusIcon(syncStatus: SyncStatus) {
+    val icon = when (syncStatus) {
+        is SyncStatus.Syncing -> Icons.Default.CloudSync
+        is SyncStatus.Synced -> Icons.Default.CloudDone
+        is SyncStatus.Offline -> Icons.Default.CloudOff
+        is SyncStatus.Error -> Icons.Default.CloudOff
+        is SyncStatus.Idle -> Icons.Default.Sync
+    }
+    val description = when (syncStatus) {
+        is SyncStatus.Syncing -> "Syncing"
+        is SyncStatus.Synced -> "Synced"
+        is SyncStatus.Offline -> "Offline"
+        is SyncStatus.Error -> "Sync error"
+        is SyncStatus.Idle -> "Not synced"
+    }
+    Icon(
+        imageVector = icon,
+        contentDescription = description,
+        tint = when (syncStatus) {
+            is SyncStatus.Synced -> MaterialTheme.colorScheme.primary
+            is SyncStatus.Error, is SyncStatus.Offline -> MaterialTheme.colorScheme.error
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        }
+    )
 }
