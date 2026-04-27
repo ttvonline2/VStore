@@ -80,19 +80,24 @@ The application is divided into three layers:
 ## 4. Package Structure
 
 ```
-com.vnote.app/
+vang.truong.vnote/
 ├── di/                          # Hilt modules
 │   ├── DatabaseModule.kt
 │   ├── RepositoryModule.kt
-│   └── DriveModule.kt
+│   ├── AuthModule.kt
+│   └── SyncModule.kt
 │
 ├── domain/                      # Pure Kotlin — no Android imports
 │   ├── model/
 │   │   ├── Note.kt
-│   │   └── Tag.kt
+│   │   ├── Tag.kt
+│   │   ├── AuthUser.kt
+│   │   └── SyncStatus.kt
 │   ├── repository/
 │   │   ├── NoteRepository.kt    # interface
-│   │   └── AuthRepository.kt    # interface
+│   │   ├── TagRepository.kt     # interface
+│   │   ├── AuthRepository.kt    # interface
+│   │   └── DriveRepository.kt   # interface
 │   └── usecase/
 │       ├── note/
 │       │   ├── CreateNoteUseCase.kt
@@ -103,10 +108,12 @@ com.vnote.app/
 │       │   ├── SearchNotesUseCase.kt
 │       │   ├── GetTrashUseCase.kt
 │       │   ├── PurgeExpiredTrashUseCase.kt
-│       │   └── EmptyTrashUseCase.kt
+│       │   ├── EmptyTrashUseCase.kt
+│       │   └── TogglePinUseCase.kt
 │       └── tag/
 │           ├── GetTagsUseCase.kt
 │           ├── CreateTagUseCase.kt
+│           ├── RenameTagUseCase.kt
 │           └── DeleteTagUseCase.kt
 │
 ├── data/                        # Android-dependent implementations
@@ -115,38 +122,51 @@ com.vnote.app/
 │   │   ├── dao/
 │   │   │   ├── NoteDao.kt
 │   │   │   └── TagDao.kt
-│   │   └── entity/
-│   │       ├── NoteEntity.kt
-│   │       ├── TagEntity.kt
-│   │       └── NoteTagCrossRef.kt
-│   ├── remote/
-│   │   └── DriveDataSource.kt
+│   │   ├── entity/
+│   │   │   ├── NoteEntity.kt
+│   │   │   ├── TagEntity.kt
+│   │   │   └── NoteTagCrossRef.kt
+│   │   └── model/
+│   │       └── NoteWithTags.kt
+│   ├── auth/
+│   │   └── GoogleAuthRepositoryImpl.kt
+│   ├── drive/
+│   │   ├── DriveRepositoryImpl.kt
+│   │   └── NoteJsonSnapshot.kt
+│   ├── sync/
+│   │   └── SyncManager.kt
 │   └── repository/
 │       ├── NoteRepositoryImpl.kt
-│       └── AuthRepositoryImpl.kt
+│       └── TagRepositoryImpl.kt
 │
 └── ui/                          # Jetpack Compose screens
     ├── theme/
-    │   ├── Theme.kt
-    │   ├── Color.kt
-    │   └── Type.kt
+    │   └── VNoteTheme.kt
     ├── navigation/
     │   ├── NavGraph.kt
     │   └── Routes.kt
     ├── notelist/
     │   ├── NoteListScreen.kt
-    │   └── NoteListViewModel.kt
+    │   ├── NoteListViewModel.kt
+    │   └── NoteListUiState.kt
     ├── editor/
     │   ├── NoteEditorScreen.kt
-    │   └── NoteEditorViewModel.kt
+    │   ├── NoteEditorViewModel.kt
+    │   └── NoteEditorUiState.kt
     ├── trash/
     │   ├── TrashScreen.kt
-    │   └── TrashViewModel.kt
+    │   ├── TrashViewModel.kt
+    │   └── TrashUiState.kt
+    ├── tags/
+    │   ├── TagsScreen.kt
+    │   ├── TagsViewModel.kt
+    │   └── TagsUiState.kt
     ├── settings/
     │   ├── SettingsScreen.kt
-    │   └── SettingsViewModel.kt
+    │   ├── SettingsViewModel.kt
+    │   └── SettingsUiState.kt
     └── common/
-        └── (shared composables)
+        └── EmptyState.kt
 ```
 
 ---

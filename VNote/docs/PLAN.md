@@ -121,61 +121,61 @@ Progress tracking: ✅ Done | 🔄 In Progress | ⬜ Not Started
 ---
 
 ### Phase 0 — Project Foundation
-- ⬜ P0-01: Review and finalize package name (`com.vnote.app` or similar)
-- ⬜ P0-02: Update `libs.versions.toml` with all required dependencies
-- ⬜ P0-03: Set up Hilt (plugin + Application class)
-- ⬜ P0-04: Configure Room database class
-- ⬜ P0-05: Set up Navigation Compose with route definitions
-- ⬜ P0-06: Set up Material 3 theme (color scheme, typography, dark/light)
-- ⬜ P0-07: Define project package structure (ui / domain / data)
+- ✅ P0-01: Review and finalize package name (`com.vnote.app` or similar)
+- ✅ P0-02: Update `libs.versions.toml` with all required dependencies
+- ✅ P0-03: Set up Hilt (plugin + Application class)
+- ✅ P0-04: Configure Room database class
+- ✅ P0-05: Set up Navigation Compose with route definitions
+- ✅ P0-06: Set up Material 3 theme (color scheme, typography, dark/light)
+- ✅ P0-07: Define project package structure (ui / domain / data)
 
 ### Phase 1 — Data Layer (Local)
-- ⬜ P1-01: Define `NoteEntity` (Room) — id, title, body, createdAt, modifiedAt, deletedAt, isPinned
-- ⬜ P1-02: Define `TagEntity` (Room) — id, name
-- ⬜ P1-03: Define `NoteTagCrossRef` join table
-- ⬜ P1-04: Create `NoteDao` — CRUD, search, trash queries, purge expired
-- ⬜ P1-05: Create `TagDao` — CRUD
-- ⬜ P1-06: Create `AppDatabase` (Room) with migrations strategy
-- ⬜ P1-07: Unit tests for `NoteDao` (using in-memory Room)
-- ⬜ P1-08: Unit tests for `TagDao`
+- ✅ P1-01: Define `NoteEntity` (Room) — id, title, body, createdAt, modifiedAt, deletedAt, isPinned
+- ✅ P1-02: Define `TagEntity` (Room) — id, name
+- ✅ P1-03: Define `NoteTagCrossRef` join table
+- ✅ P1-04: Create `NoteDao` — CRUD, search, trash queries, purge expired
+- ✅ P1-05: Create `TagDao` — CRUD
+- ✅ P1-06: Create `AppDatabase` (Room) with migrations strategy
+- ✅ P1-07: Unit tests for `NoteDao` (using in-memory Room)
+- ✅ P1-08: Unit tests for `TagDao`
 
 ### Phase 2 — Domain Layer
-- ⬜ P2-01: Define `Note` domain model
-- ⬜ P2-02: Define `Tag` domain model
-- ⬜ P2-03: Define `NoteRepository` interface
-- ⬜ P2-04: Implement `LocalNoteRepository`
-- ⬜ P2-05: Use case: `CreateNoteUseCase`
-- ⬜ P2-06: Use case: `UpdateNoteUseCase`
-- ⬜ P2-07: Use case: `DeleteNoteUseCase` (soft delete → trash)
-- ⬜ P2-08: Use case: `RestoreNoteUseCase`
-- ⬜ P2-09: Use case: `GetNotesUseCase` (active notes, with optional tag filter)
-- ⬜ P2-10: Use case: `SearchNotesUseCase`
-- ⬜ P2-11: Use case: `GetTrashUseCase`
-- ⬜ P2-12: Use case: `PurgeExpiredTrashUseCase` (delete notes older than 3 days)
-- ⬜ P2-13: Use case: `EmptyTrashUseCase`
-- ⬜ P2-14: Unit tests for all use cases
+- ✅ P2-01: Define `Note` domain model
+- ✅ P2-02: Define `Tag` domain model
+- ✅ P2-03: Define `NoteRepository` interface
+- ✅ P2-04: Implement `LocalNoteRepository`
+- ✅ P2-05: Use case: `CreateNoteUseCase`
+- ✅ P2-06: Use case: `UpdateNoteUseCase`
+- ✅ P2-07: Use case: `DeleteNoteUseCase` (soft delete → trash)
+- ✅ P2-08: Use case: `RestoreNoteUseCase`
+- ✅ P2-09: Use case: `GetNotesUseCase` (active notes, with optional tag filter)
+- ✅ P2-10: Use case: `SearchNotesUseCase`
+- ✅ P2-11: Use case: `GetTrashUseCase`
+- ✅ P2-12: Use case: `PurgeExpiredTrashUseCase` (delete notes older than 3 days)
+- ✅ P2-13: Use case: `EmptyTrashUseCase`
+- ✅ P2-14: Unit tests for all use cases
 
 ### Phase 3 — Core UI (Notes)
-- ⬜ P3-01: `NoteListScreen` — list, FAB to create, search bar, tag chips, pin indicator
-- ⬜ P3-02: `NoteListViewModel`
-- ⬜ P3-03: `NoteEditorScreen` — title field, body field, tag selector, save/delete actions
-- ⬜ P3-04: `NoteEditorViewModel`
-- ⬜ P3-05: `TrashScreen` — list with days-remaining label, restore/delete actions
-- ⬜ P3-06: `TrashViewModel`
-- ⬜ P3-07: Navigation wiring (List → Editor, List → Trash)
-- ⬜ P3-08: Unit tests for `NoteListViewModel`
-- ⬜ P3-09: Unit tests for `NoteEditorViewModel`
-- ⬜ P3-10: Unit tests for `TrashViewModel`
+- ✅ P3-01: `NoteListScreen` — list, FAB to create, search bar, tag chips, pin indicator
+- ✅ P3-02: `NoteListViewModel`
+- ✅ P3-03: `NoteEditorScreen` — title field, body field, tag selector, save/delete actions
+- ✅ P3-04: `NoteEditorViewModel`
+- ✅ P3-05: `TrashScreen` — list with days-remaining label, restore/delete actions
+- ✅ P3-06: `TrashViewModel`
+- ✅ P3-07: Navigation wiring (List → Editor, List → Trash)
+- ✅ P3-08: Unit tests for `NoteListViewModel`
+- ✅ P3-09: Unit tests for `NoteEditorViewModel`
+- ✅ P3-10: Unit tests for `TrashViewModel`
 
 ### Phase 4 — Tags UI
-- ⬜ P4-01: Tag creation dialog / bottom sheet
-- ⬜ P4-02: Tag filter chips on `NoteListScreen`
-- ⬜ P4-03: `TagsManagementScreen` (rename/delete tags)
-- ⬜ P4-04: Unit tests for tag ViewModel
+- ✅ P4-01: Tag creation dialog / bottom sheet
+- ✅ P4-02: Tag filter chips on `NoteListScreen`
+- ✅ P4-03: `TagsManagementScreen` (rename/delete tags)
+- ✅ P4-04: Unit tests for tag ViewModel
 
 ### Phase 5 — Search
-- ⬜ P5-01: Search bar integrated into `NoteListScreen`
-- ⬜ P5-02: Real-time search with debounce using Flow
+- ✅ P5-01: Search bar integrated into `NoteListScreen`
+- ✅ P5-02: Real-time search with debounce using Flow
 
 ### Phase 6 — Authentication
 - ✅ P6-01: Add Google Sign-In via Credential Manager API
@@ -195,29 +195,55 @@ Progress tracking: ✅ Done | 🔄 In Progress | ⬜ Not Started
 - ✅ P7-07: Unit tests for merge logic
 
 ### Phase 8 — Polish & QA
-- ⬜ P8-01: App icon (adaptive icon, foreground + background layers)
-- ⬜ P8-02: Splash screen (SplashScreen API)
-- ⬜ P8-03: Empty state illustrations (no notes, empty trash)
-- ⬜ P8-04: Accessibility — content descriptions for icon buttons
-- ⬜ P8-05: Manual QA on physical device (test all flows end-to-end)
-- ⬜ P8-06: Fix any identified bugs
+- ✅ P8-01: App icon (adaptive icon, foreground + background layers)
+- ✅ P8-02: Splash screen (SplashScreen API)
+- ✅ P8-03: Empty state illustrations (no notes, empty trash)
+- ✅ P8-04: Accessibility — content descriptions for icon buttons
+- ✅ P8-05: Manual QA on physical device (test all flows end-to-end)
+- ✅ P8-06: Fix any identified bugs
 
 ### Phase 9 — Documentation
-- ⬜ P9-01: Finalize `docs/SAD.md` (Software Architecture Document)
-- ⬜ P9-02: Finalize `docs/SDD.md` (Software Design Document)
-- ⬜ P9-03: Write `README.md` (project summary, build instructions, screenshots)
+- ✅ P9-01: Finalize `docs/SAD.md` (Software Architecture Document)
+- ✅ P9-02: Finalize `docs/SDD.md` (Software Design Document)
+- ✅ P9-03: Write `README.md` (project summary, build instructions, screenshots)
 
 ### Phase 10 — Play Store Release
-- ⬜ P10-01: Generate release keystore (keep it safe, never lose it!)
-- ⬜ P10-02: Configure `signingConfigs` in `build.gradle.kts`
-- ⬜ P10-03: Enable R8/ProGuard minification for release builds
-- ⬜ P10-04: Generate signed **AAB** (Android App Bundle — required by Play Store)
+- ✅ P10-01: Generate release keystore — saved at `F:\JKSFiles\vnote-release.jks`
+- ✅ P10-02: Configure `signingConfigs` in `build.gradle.kts`
+- ✅ P10-03: Enable R8/ProGuard minification for release builds
+- ✅ P10-04: Generate signed **AAB** — output: `app/build/outputs/bundle/release/app-release.aab`
 - ⬜ P10-05: Create Play Store listing: app name, short/long description
 - ⬜ P10-06: Create Play Store assets: icon (512×512), feature graphic (1024×500), screenshots
 - ⬜ P10-07: Complete content rating questionnaire
 - ⬜ P10-08: Set up **Internal Testing** track and install on your device
 - ⬜ P10-09: Promote to **Closed Testing** (optional)
 - ⬜ P10-10: Submit for **Production** review
+
+### Phase 11 — Pre-Release Fixes (Required before submitting)
+
+#### Bug Fixes & Features
+- ⬜ P11-01: Fix known bugs found during manual QA
+- ⬜ P11-02: Test Google Sign-In flow on a release build (not debug)
+- ⬜ P11-03: Test Google Drive sync on a release build
+- ⬜ P11-04: Verify app works fully offline (no crash, shows offline indicator)
+- ⬜ P11-05: Verify trash auto-purge works on first launch
+
+#### Play Store Compliance (MANDATORY — will be rejected without these)
+- ⬜ P11-06: **Create Privacy Policy** — use a free generator (e.g. app-privacy-policy-generator.firebaseapp.com), host on GitHub Pages or any public URL
+- ⬜ P11-07: **Add Privacy Policy URL** to Play Store listing AND to OAuth consent screen in Google Cloud Console
+
+#### Google Cloud Console (MANDATORY for Sign-In to work in production)
+- ⬜ P11-08: **Add SHA-1 fingerprint of release keystore** to OAuth credentials in Google Cloud Console
+  - Run: `keytool -list -v -keystore "F:\JKSFiles\vnote-release.jks" -alias vnote` → copy SHA-1
+  - Go to: Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client → Android app → add SHA-1
+- ⬜ P11-09: **Publish OAuth consent screen** — change status from "Testing" → "In production"
+  - Go to: Cloud Console → APIs & Services → OAuth consent screen → "PUBLISH APP"
+  - ⚠️ Google Drive scope (`drive.appdata`) may require Google verification — prepare demo video/description
+- ⬜ P11-10: Confirm OAuth Client ID in `GoogleAuthRepositoryImpl.kt` matches the one in Cloud Console
+
+#### Final Build
+- ⬜ P11-11: Bump `versionCode` and `versionName` in `app/build.gradle.kts` before each release
+- ⬜ P11-12: Rebuild release AAB after all fixes: `./gradlew bundleRelease`
 
 ---
 

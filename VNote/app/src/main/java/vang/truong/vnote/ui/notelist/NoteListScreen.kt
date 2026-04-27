@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
+import androidx.compose.material.icons.filled.NoteAlt
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sync
@@ -47,8 +48,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -56,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import vang.truong.vnote.domain.model.Note
 import vang.truong.vnote.domain.model.SyncStatus
 import vang.truong.vnote.domain.model.Tag
+import vang.truong.vnote.ui.common.EmptyState
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -139,16 +142,17 @@ fun NoteListScreen(
 
             // Notes list or empty state
             if (uiState.notes.isEmpty()) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = if (uiState.searchQuery.isBlank()) "No notes yet\nTap + to create one"
-                        else "No notes match your search",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
+                if (uiState.searchQuery.isNotBlank()) {
+                    EmptyState(
+                        icon = Icons.Default.Search,
+                        title = "No results",
+                        subtitle = "No notes match \"${uiState.searchQuery}\""
+                    )
+                } else {
+                    EmptyState(
+                        icon = Icons.Default.NoteAlt,
+                        title = "No notes yet",
+                        subtitle = "Tap + to create your first note"
                     )
                 }
             } else {
@@ -183,7 +187,16 @@ private fun NoteCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics {
+                val label = buildString {
+                    if (note.isPinned) append("Pinned note. ")
+                    if (note.title.isNotBlank()) append(note.title) else append("Untitled note")
+                    if (note.body.isNotBlank()) append(". ${note.body.take(80)}")
+                }
+                contentDescription = label
+            },
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
